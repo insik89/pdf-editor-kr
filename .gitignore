@@ -1,0 +1,21 @@
+# 파이썬 가상환경·캐시
+.venv/
+.venv-build/
+venv/
+__pycache__/
+*.pyc
+
+# PyInstaller 결과물 (exe는 Releases에 따로 올림)
+build/
+dist/
+*.spec
+
+# 실수로 올리지 않도록: PDF와 도장 그림 등 작업 파일
+*.pdf
+*.png
+*.jpg
+*.jpeg
+*.bmp
+*.tif
+*.tiff
+!docs/*.png
