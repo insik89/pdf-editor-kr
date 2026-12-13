@@ -25,36 +25,37 @@
 
 ## 설치와 실행
 
-### 방법 A. exe 파일 (파이썬 없이)
+### 먼저 확인: 스마트 앱 컨트롤
+
+윈도우 11의 **스마트 앱 컨트롤**이 켜진 PC에서는 PDF 처리 부품(PyMuPDF)이 차단되어,
+exe든 파이썬이든 **어떤 방법으로도 실행되지 않습니다.** 이때는 꺼야 쓸 수 있습니다.
+
+- 확인: Windows 보안 → 앱 및 브라우저 컨트롤 → 스마트 앱 컨트롤
+- **끔**, 또는 메뉴가 없으면(윈도우 10 포함) 아래 방법 그대로 쓰면 됩니다.
+- **켬 / 평가**이면 **끔**으로 바꾼 뒤 설치하세요. 최신 윈도우 11에서는 나중에 다시 켤 수 있습니다.
+  (꺼도 Windows Defender 백신은 그대로 동작합니다.)
+
+### 방법 A. exe 파일 (가장 간단, 파이썬 불필요)
 
 [Releases](../../releases)에서 `PDF_Editor.exe`를 내려받아 실행합니다.
 PDF 파일을 exe 아이콘 위로 끌어다 놓으면 그 파일이 열린 채로 시작합니다.
 
-- 처음 실행할 때 파란 "Windows의 PC 보호" 창이 뜨면 **[추가 정보] → [실행]**을 누르세요. 개인이 만든 서명 없는 프로그램이라 뜨는 경고입니다.
-- 윈도우 11의 **스마트 앱 컨트롤**이 켜져 있으면 exe가 실행되지 않습니다. 이때는 방법 B를 쓰세요.
-  (Windows 보안 → 앱 및 브라우저 컨트롤 → 스마트 앱 컨트롤에서 상태를 확인할 수 있습니다.)
+- 처음 실행할 때 파란 "Windows의 PC 보호" 창이 뜨면 **[추가 정보] → [실행]**을 누르세요.
 
-### 방법 B. 파이썬으로 실행 (스마트 앱 컨트롤이 켜진 PC도 가능)
+### 방법 B. 파이썬 + 더블클릭
 
-1. [python.org](https://www.python.org/downloads/)에서 파이썬을 설치합니다. 설치 화면의 **Add python.exe to PATH**에 체크하세요.
-2. 이 저장소를 내려받아(Code → Download ZIP) 원하는 폴더에 풉니다.
-3. 그 폴더에서 PowerShell을 열고 다음을 실행합니다.
+1. [python.org](https://www.python.org/downloads/)에서 파이썬을 설치합니다(기본 설정 그대로 [Install Now]).
+   또는 PowerShell에 `winget install Python.Python.3.12` 한 줄.
+2. 이 페이지 위쪽 **[Code] → Download ZIP**으로 받아 원하는 폴더에 풉니다.
+3. **`PDF편집기_실행.pyw`를 더블클릭**합니다. 처음 한 번은 필요한 부품을 자동 설치하고(1~2분, 인터넷 필요), 끝나면 편집기가 열립니다.
+   PDF를 이 파일 위로 끌어다 놓아도 됩니다.
+4. (선택) `PDF편집기_실행.pyw` 오른쪽 클릭 → 추가 옵션 표시 → 보내기 → **바탕 화면에 바로 가기 만들기**.
 
-```powershell
-py -3 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe pdf_editor.py
-```
+스마트 앱 컨트롤 때문에 부품이 막히면 실행기가 "스마트 앱 컨트롤이 막았습니다"라고 알려 줍니다.
 
-4. 매번 편하게 쓰려면 바탕화면에 바로 가기를 만들고, 대상에 아래를 넣습니다(경로는 실제 폴더로 바꾸세요).
+### 직접 exe 만들기 (개발용)
 
-```
-"C:\도구\pdf-editor-kr\.venv\Scripts\pythonw.exe" "C:\도구\pdf-editor-kr\pdf_editor.py"
-```
-
-### 직접 exe 만들기
-
-`build_exe.bat`를 더블클릭하면 같은 폴더의 `dist\PDF_Editor.exe`가 만들어집니다(PyInstaller 사용).
+`build_exe.bat`를 실행하면 `dist\PDF_Editor.exe`가 만들어집니다(PyInstaller 사용).
 
 ## 쓰는 법 요약
 
